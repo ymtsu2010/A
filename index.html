@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+
+<style>
+body{
+    margin:0;
+    font-family:sans-serif;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:30px;
+}
+
+#gachaMachine{
+    margin-top:50px;
+}
+
+#capsule{
+    width:150px;
+    height:150px;
+    margin:30px auto;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#fff,#ff4b4b);
+    box-shadow:0 0 30px rgba(255,255,255,0.6);
+    transition:transform 1s;
+}
+
+.spin{
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+button{
+    padding:15px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:30px;
+    background:gold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:orange;
+}
+
+#result{
+    margin-top:30px;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.rainbow{
+    animation:rainbow 1s infinite;
+}
+
+@keyframes rainbow{
+0%{color:red;}
+20%{color:orange;}
+40%{color:yellow;}
+60%{color:lime;}
+80%{color:cyan;}
+100%{color:magenta;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>✨ガチャゲーム✨</h1>
+
+<div id="gachaMachine">
+
+<div id="capsule"></div>
+
+<button onclick="drawGacha()">ガチャを引く</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function drawGacha(){
+
+    const capsule = document.getElementById("capsule");
+    const result = document.getElementById("result");
+
+    result.innerHTML = "";
+    result.className="";
+
+    capsule.classList.add("spin");
+
+    setTimeout(function(){
+
+        capsule.classList.remove("spin");
+
+        let r = Math.random();
+
+        if(r < 0.6){
+            result.innerHTML = "★ ノーマル";
+        }
+        else if(r < 0.9){
+            result.innerHTML = "★★ レア！";
+        }
+        else{
+            result.innerHTML = "★★★ 超レア！！";
+            result.classList.add("rainbow");
+        }
+
+    },2000);
+
+}
+
+</script>
+
+</body>
+</html>
